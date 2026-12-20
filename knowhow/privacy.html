@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy – Knowhow – Q&amp;A for Confluence</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../index.html">Knowhow</a><a href="terms.html">Terms of Service</a></nav>
+<h1>Privacy Policy</h1>
+<p class="meta">Knowhow – Q&amp;A for Confluence · Effective 20 December 2026 · Version 1.0</p>
+
+<p>This policy explains what data the Knowhow – Q&amp;A for Confluence app ("Knowhow", "the app") handles, where it is stored and how it is deleted. Knowhow is published on the Atlassian Marketplace by the Knowhow developer ("we", "us"). It is built on Atlassian Forge and qualifies for Atlassian's "Runs on Atlassian" program.</p>
+
+<h2>1. Summary</h2>
+<ul>
+<li>All app data is stored inside Atlassian's cloud, in the Forge storage that belongs to your Confluence site. The app has no external servers and sends no data outside Atlassian (no egress).</li>
+<li>We, the developer, cannot access your app data. We do not sell, share or analyse it.</li>
+<li>The app stores Atlassian account IDs (not names, emails or avatars) and the questions and answers your users write.</li>
+<li>The app reports stored account IDs to Atlassian's Personal Data Reporting API every week and erases closed accounts.</li>
+</ul>
+
+<h2>2. Roles</h2>
+<p>Your organisation (the Confluence site owner) decides what is posted in Knowhow and is the controller of that content. Atlassian hosts and processes the data as the Forge platform provider under its own terms. Because the app runs entirely on Atlassian's infrastructure without egress, we do not receive or process your content ourselves.</p>
+
+<h2>3. Data the app stores</h2>
+<table>
+<tr><th>Data</th><th>Purpose</th><th>Where</th></tr>
+<tr><td>Questions: title, text, tags, optional Confluence space key and page ID, view count, vote score, timestamps, and the author's Atlassian account ID</td><td>Show, search and manage questions</td><td>Forge SQL (your site's app storage)</td></tr>
+<tr><td>Answers: text, vote score, timestamps, accepted status, and the author's Atlassian account ID</td><td>Show and rank answers</td><td>Forge SQL</td></tr>
+<tr><td>Votes: account ID of the voter and the vote value (+1 or −1)</td><td>Prevent double voting and compute scores</td><td>Forge SQL</td></tr>
+<tr><td>Follows: account ID and the time the user last viewed the question</td><td>"Following" and "New activity" inbox</td><td>Forge SQL</td></tr>
+<tr><td>App settings: Confluence group names allowed to ask, answer or moderate; "require tags" option; welcome text</td><td>Admin configuration</td><td>Forge key-value storage</td></tr>
+</table>
+<p>Display names and profile pictures are not stored. They are shown by Atlassian's own user component at the moment a page is viewed, under the viewer's Confluence permissions and each user's Atlassian profile visibility settings.</p>
+<p>The text of questions and answers is written by your users and may contain whatever they choose to include. Please ask users not to post sensitive personal data.</p>
+
+<h2>4. Data the app reads but does not store</h2>
+<p>To enforce permissions, the app asks Confluence, as the current user, which spaces and pages that user can view, whether the user is a Confluence administrator, and which groups the user belongs to. These answers are used during the request and are not saved.</p>
+
+<h2>5. Rovo agent</h2>
+<p>If your site uses Atlassian Rovo, the app offers a "Knowhow Q&amp;A" agent that can search questions and, after the user agrees, post a question. Search results are limited to what the user is allowed to see. Rovo conversations are processed by Atlassian under Atlassian's terms; the app itself only receives the search words or the question to post.</p>
+
+<h2>6. Personal data reporting and closed accounts</h2>
+<p>Atlassian account IDs identify a person, so we treat them as personal data. Once a week the app reports every stored account ID to Atlassian's Personal Data Reporting API. When Atlassian reports an account as closed, the app deletes that account's votes and follows and replaces its account ID on questions and answers with an anonymous "former user" marker. The written content remains part of your site's knowledge base, in the same way Confluence keeps pages written by former users. An administrator or moderator can delete any question or answer at any time.</p>
+
+<h2>7. Retention and deletion</h2>
+<ul>
+<li>Data is kept while the app is installed and is needed to provide the service.</li>
+<li>Deleted questions and answers are hidden immediately and are not shown, searched or exported.</li>
+<li>Administrators can export all questions and answers from the app's settings page at any time.</li>
+<li>When the app is uninstalled, its Forge storage is deleted by Atlassian according to the Forge platform's data deletion process. Export your data first if you want to keep it.</li>
+</ul>
+
+<h2>8. Security</h2>
+<p>Data is protected by Atlassian's Forge platform security, including encryption and tenant isolation. The app uses the smallest set of permissions it needs: <code>storage:app</code>, <code>read:confluence-user</code>, <code>read:confluence-groups</code>, <code>read:space:confluence</code>, <code>read:page:confluence</code> and <code>report:personal-data</code>. Questions linked to a space or page are shown only to people who can view that space or page.</p>
+
+<h2>9. Data location</h2>
+<p>App data is stored in Atlassian's Forge hosted storage and follows the data residency options that Atlassian provides for Forge apps.</p>
+
+<h2>10. Cookies, analytics and third parties</h2>
+<p>The app sets no cookies of its own, uses no analytics or tracking, shows no advertising, and shares no data with third parties. Atlassian is the only service provider involved, as the host of Confluence and Forge.</p>
+
+<h2>11. Your rights</h2>
+<p>Depending on where you live, you may have rights to access, correct, delete or export personal data. Because app data lives in your organisation's Confluence site, please contact your Confluence administrator first; they can view, export and delete content in the app. You can also contact us and we will help where we can. Requests about your Atlassian account itself go to Atlassian.</p>
+
+<h2>12. Children</h2>
+<p>The app is a business tool and is not directed to children.</p>
+
+<h2>13. Changes</h2>
+<p>We may update this policy when the app changes. The effective date above shows the latest version. Material changes will be noted in the Marketplace listing's release notes.</p>
+
+<h2>14. Contact</h2>
+<p>Questions about this policy: open an issue at <a href="https://github.com/achirothmane/achirothmane.github.io/issues">github.com/achirothmane/achirothmane.github.io/issues</a>, or use the support contact on the app's Atlassian Marketplace listing.</p>
+</body>
+</html>
