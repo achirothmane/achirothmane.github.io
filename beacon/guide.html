@@ -23,7 +23,8 @@
 <li>Pick the affected components and how badly each is affected. Start from a template or write your own first update.</li>
 <li>Post updates as you learn more: Investigating → Identified → Monitoring → Resolved.</li>
 <li>When you resolve, components return to Operational unless another open incident still affects them.</li>
-<li>Everything you write is public and goes to your chat channels. If a title or update looks like it contains personal data (an email address, phone number, bank or card number, public IP address or Atlassian account ID), Beacon shows a warning and will not publish until you remove it or tick <em>It is safe to publish this</em>. Names are not detected, so never paste customer details from a ticket.</li>
+<li>Everything you write is public and goes to your chat channels. If a title or update looks like it contains personal data (an email address, phone number, bank or card number, public IP address or Atlassian account ID), Beacon shows a warning and will not publish until you remove it or tick <em>It is safe to publish this</em>. Names are not detected, so never paste customer details from a ticket. The same check runs on component names, descriptions and groups, and on the page title, intro and links.</li>
+<li><strong>Delete</strong> removes an incident or component permanently, with all its updates. Closed incidents are deleted automatically about 400 days after they close. Messages already sent to chat channels must be deleted there.</li>
 </ul>
 <h2>3. Planned maintenance</h2>
 <ul>
@@ -47,7 +48,7 @@
 <li><code>{&quot;action&quot;:&quot;create&quot;,&quot;title&quot;:&quot;…&quot;,&quot;message&quot;:&quot;…&quot;,&quot;impact&quot;:&quot;major&quot;,&quot;components&quot;:{&quot;12&quot;:&quot;major_outage&quot;}}</code></li>
 <li><code>{&quot;action&quot;:&quot;update&quot;,&quot;id&quot;:34,&quot;status&quot;:&quot;resolved&quot;,&quot;message&quot;:&quot;…&quot;}</code></li>
 <li><code>{&quot;action&quot;:&quot;createComponent&quot;,&quot;name&quot;:&quot;…&quot;}</code>, <code>{&quot;action&quot;:&quot;deleteComponent&quot;,&quot;id&quot;:12}</code>, <code>{&quot;action&quot;:&quot;deleteIncident&quot;,&quot;id&quot;:34}</code>
-Responses: 201 created, 200 done, 400 bad input, 401 wrong key, 404 unknown id, 422 personal data found (<code>&quot;code&quot;:&quot;PERSONAL_DATA&quot;</code>; send <code>&quot;allowPersonalData&quot;:true</code> only if the text is safe to publish).
+Responses: 201 created, 200 done, 400 bad input, 401 wrong key, 403 subscription inactive, 404 unknown id, 422 personal data found (<code>&quot;code&quot;:&quot;PERSONAL_DATA&quot;</code>; send <code>&quot;allowPersonalData&quot;:true</code> only if the text is safe to publish).
 In Jira Automation use the <em>Send web request</em> action. Do not send the work item's reporter, description or comments into <code>message</code>: they are published as written.</li>
 </ul>
 <h2>7. How uptime is calculated</h2>
