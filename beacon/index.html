@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Preview Beacon status pages for Jira Service Management on desktop and mobile.">
+<title>Beacon – Status Pages for Jira Service Management</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+body { max-width: 980px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+nav a { margin: 0; }
+header { display: flex; align-items: center; gap: 16px; }
+header img { border-radius: 14px; flex: none; }
+.preview { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+figure { margin: 0; min-width: 0; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: top; border: 1px solid #dcdfe4; border-radius: 10px; box-sizing: border-box; }
+figcaption { margin-top: 8px; font-size: 14px; }
+@media (max-width: 640px) { .preview { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav aria-label="Beacon information"><a href="../">All apps</a><a href="guide.html">User guide</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+<main>
+<header>
+<img src="logo.webp" alt="" width="56" height="56">
+<h1>Beacon – Status Pages for Jira Service Management</h1>
+</header>
+<p>Show customers which services are affected, share incident updates, and announce planned maintenance. Manage status information from Jira Service Management.</p>
+<h2>Status page preview</h2>
+<p class="meta">Development screenshots with sample incidents and maintenance. Select an image to open the full screenshot.</p>
+<div class="preview">
+<figure>
+<a href="status-desktop.webp"><img src="status-desktop.webp" width="1440" height="4531" alt="Desktop status page with service degradation, incident updates, and maintenance"></a>
+<figcaption>Desktop status page</figcaption>
+</figure>
+<figure>
+<a href="status-mobile.webp"><img src="status-mobile.webp" width="640" height="1385" alt="Mobile status page showing payment latency and scheduled maintenance"></a>
+<figcaption>Mobile status page</figcaption>
+</figure>
+</div>
+</main>
+</body>
+</html>
