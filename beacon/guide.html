@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User guide – Beacon – Status Pages for Jira Service Management</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../index.html">Home</a><a href="guide.html">User guide</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+<h1>Beacon user guide</h1>
+<h2>1. Set up (5 minutes)</h2>
+<ol>
+<li>Open <strong>Apps &gt; Status page</strong> in Jira. The <em>Get started</em> card walks you through the steps.</li>
+<li><strong>Add components</strong>: the parts of your service customers care about (Website, API, Email…). Use groups if you have many.</li>
+<li><strong>Brand the page</strong> in <strong>Jira settings &gt; Apps &gt; Beacon status page</strong>: title, logo URL, colour, intro, website and support links.</li>
+<li><strong>Choose who may post incidents</strong>: Jira admins always can. Add group names under <em>Manager groups</em>.</li>
+<li>Open the public page from the dashboard and share the link, or add the status badge to your website.</li>
+</ol>
+<h2>2. During an incident</h2>
+<ul>
+<li>Click <strong>New incident</strong> (or <strong>Publish incident</strong> in the <em>Status page</em> panel of a JSM work item).</li>
+<li>Pick the affected components and how badly each is affected. Start from a template or write your own first update.</li>
+<li>Post updates as you learn more: Investigating → Identified → Monitoring → Resolved.</li>
+<li>When you resolve, components return to Operational unless another open incident still affects them.</li>
+<li>Everything you write is public and goes to your chat channels. If a title or update looks like it contains personal data (an email address, phone number, bank or card number, public IP address or Atlassian account ID), Beacon shows a warning and will not publish until you remove it or tick <em>It is safe to publish this</em>. Names are not detected, so never paste customer details from a ticket.</li>
+</ul>
+<h2>3. Planned maintenance</h2>
+<ul>
+<li>Click <strong>Schedule maintenance</strong>, set the start and end in your own time zone and pick the components.</li>
+<li>Customers see it under <em>Scheduled maintenance</em> and in the help center banner 3 days ahead.</li>
+<li>It starts and completes on its own (checked every 5 minutes). You can post extra updates or finish early.</li>
+</ul>
+<h2>4. Where customers see status</h2>
+<ul>
+<li><strong>Public page</strong>: overall status, components with 90-day uptime, active incidents, maintenance and past incidents. Times show in the visitor's time zone; daily bars use UTC days.</li>
+<li><strong>Help center banner</strong>: shown only while something is active or maintenance is close.</li>
+<li><strong>Feed</strong> (<code>?view=atom</code>), <strong>JSON</strong> (<code>?view=json</code>) and <strong>badge</strong> (<code>?view=badge</code>, or <code>&amp;component=&lt;id&gt;</code>).</li>
+<li><strong>Chat channels</strong>: add Slack, Microsoft Teams, Google Chat, Zapier, Make or Discord webhooks in settings and press <em>Send test</em>.</li>
+</ul>
+<h2>5. Private pages</h2>
+<p>Set an access key in settings. Only the full link (with <code>key=</code>) opens the page, the feed and the JSON, and search engines are asked not to index it.</p>
+<h2>6. Automation API</h2>
+<p>Create an API key in settings (shown once). Then POST JSON to the page URL with <code>Authorization: Bearer &lt;key&gt;</code>:</p>
+<ul>
+<li><code>{&quot;action&quot;:&quot;components&quot;}</code> lists component ids</li>
+<li><code>{&quot;action&quot;:&quot;create&quot;,&quot;title&quot;:&quot;…&quot;,&quot;message&quot;:&quot;…&quot;,&quot;impact&quot;:&quot;major&quot;,&quot;components&quot;:{&quot;12&quot;:&quot;major_outage&quot;}}</code></li>
+<li><code>{&quot;action&quot;:&quot;update&quot;,&quot;id&quot;:34,&quot;status&quot;:&quot;resolved&quot;,&quot;message&quot;:&quot;…&quot;}</code></li>
+<li><code>{&quot;action&quot;:&quot;createComponent&quot;,&quot;name&quot;:&quot;…&quot;}</code>, <code>{&quot;action&quot;:&quot;deleteComponent&quot;,&quot;id&quot;:12}</code>, <code>{&quot;action&quot;:&quot;deleteIncident&quot;,&quot;id&quot;:34}</code>
+Responses: 201 created, 200 done, 400 bad input, 401 wrong key, 404 unknown id, 422 personal data found (<code>&quot;code&quot;:&quot;PERSONAL_DATA&quot;</code>; send <code>&quot;allowPersonalData&quot;:true</code> only if the text is safe to publish).
+In Jira Automation use the <em>Send web request</em> action. Do not send the work item's reporter, description or comments into <code>message</code>: they are published as written.</li>
+</ul>
+<h2>7. How uptime is calculated</h2>
+<ul>
+<li>Major outage counts as down, partial outage as 30% down. Degraded performance and maintenance count as up.</li>
+<li>Time before a component was created is &quot;no data&quot; and is not counted.</li>
+<li>A percentage is shown after one full day of data; before that the page says <em>Collecting data</em>.</li>
+<li>Status changes from scheduled maintenance are recorded when the 5-minute scheduler runs.</li>
+</ul>
+
+</body>
+</html>

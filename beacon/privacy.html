@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy – Beacon – Status Pages for Jira Service Management</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav><a href="../index.html">Home</a><a href="guide.html">User guide</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+<h1>Beacon – Status Pages for Jira Service Management: Privacy policy</h1>
+<p>Last updated: 20 December 2026</p>
+<p>This policy explains what the Beacon app ("the app") stores and sends when it is installed on an Atlassian Jira Cloud site. The app is provided by the developer named on its Atlassian Marketplace listing ("we").</p>
+<h2>What the app stores</h2>
+<ul>
+<li>Status page content that your team enters: component names and descriptions, incident and maintenance titles, updates, times and statuses.</li>
+<li>Status page settings: title, intro text, logo URL, colour, website and support links, access key, manager group names, notification channel names. If you enter a support email address, it is published on the page.</li>
+<li>Notification webhook URLs, kept in Atlassian Forge secret storage, and a one-way hash of your API key.</li>
+<li>Optionally, the key of a Jira work item linked to an incident (for example HELP-12). It is never shown on the public page or sent to webhooks.</li>
+</ul>
+<h2>Personal data</h2>
+<p>The app does not collect or store personal data about Atlassian users. To check whether you may manage the status page, it reads your Atlassian account ID and group names when you use it, and does not keep them. It stores no names, email addresses or account IDs.</p>
+<p>Text your team writes (incident titles, updates, component names and settings) is stored, published and sent to your notification channels exactly as written. If someone types personal data into that text, for example a customer's email address or phone number, it becomes public. The app checks titles and updates for common personal data (email addresses, phone numbers, bank and card numbers, public IP addresses and Atlassian account IDs) and refuses to publish them unless the author confirms. This check cannot catch everything, such as a person's name, so your team remains responsible for what it publishes. You can edit or delete any incident at any time, which removes it from the page.</p>
+<h2>Where it is stored</h2>
+<p>All data is stored in Atlassian's Forge platform (Forge SQL, Forge storage and secret storage), separately for each installation, and follows Atlassian's hosting, encryption and data residency. We operate no servers of our own and have no access to your data outside the app's functions.</p>
+<h2>What the app publishes or sends</h2>
+<ul>
+<li><strong>Public status page:</strong> the content listed above (except linked work item keys, settings secrets and webhook URLs) is published on your status page by design. If you set an access key, the page is only available with the full link.</li>
+<li><strong>Notifications:</strong> when you add a chat or automation webhook (Slack, Microsoft Teams, Google Chat, Zapier, Make or Discord), incident titles, statuses, affected components, updates and the status page link are sent to that webhook, outside Atlassian. The app sends no account IDs, names or work item keys. Those services' own privacy terms apply, and you choose which webhooks to add.</li>
+</ul>
+<h2>Retention and deletion</h2>
+<p>Data stays until you delete it in the app. Status history older than about 400 days is removed automatically, except each component's current status. When the app is uninstalled, Atlassian deletes the app's data according to its Forge data retention rules.</p>
+<h2>Logs</h2>
+<p>The app writes technical error logs to Atlassian's Forge logging. They do not include incident text, credentials, webhook URLs or account IDs. Atlassian keeps Forge logs for a limited time under its own policies.</p>
+<h2>Your rights</h2>
+<p>Because the app keeps no data about Atlassian users, requests about your Atlassian account go to Atlassian. For personal data written into status page text, ask the site's administrators, who control that content and can edit or delete it.</p>
+<h2>Contact</h2>
+<p>Questions or requests: use the support link on the Marketplace listing.</p>
+</body>
+</html>
