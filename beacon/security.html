@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security policy – Beacon</title><link rel="stylesheet" href="../style.css"></head><body>
+<nav><a href="../index.html">Home</a><a href="guide.html">User guide</a><a href="privacy.html">Privacy Policy</a><a href="security.html">Security Policy</a><a href="terms.html">Terms of Use</a></nav>
+<h1>Beacon – Status Pages for Jira Service Management: Security policy</h1><p>Last updated: 28 December 2026</p>
+<p>Beacon is a Forge app provided by AI Native Engineering, the developer identified on its Marketplace listing.</p>
+<h2>Report a vulnerability</h2><p>Send reports privately to <a href="mailto:othmaneachir6@gmail.com">othmaneachir6@gmail.com</a>. Include the affected feature, impact, reproducible steps and relevant redacted evidence. Do not include passwords, tokens, access keys, customer content or unnecessary personal data. Please do not publish unresolved vulnerabilities or test other customers' installations without authorization.</p>
+<p>We will investigate credible reports, coordinate remediation and notify Atlassian and affected customers when required. We do not currently claim an independent compliance certification or a completed CAIQ Lite assessment.</p>
+<h2>Security controls</h2><ul>
+<li>Application data is stored in installation-scoped Forge SQL and KVS; webhook URLs use Forge secret storage. App-generated API keys are stored as one-way hashes and compared using constant-time comparison.</li>
+<li>Administrative operations are restricted by Jira permissions and configured manager groups. Optional automation writes require an app-generated bearer credential and an active production licence. No Atlassian user password or personal API token is required.</li>
+<li>Public status content is intentionally accessible according to page settings; restricted pages use access keys. Treat links containing access keys as secrets. Private, authenticated and error responses use no-store caching controls.</li>
+<li>Input validation, parameterized SQL, escaped output, a restrictive content security policy, and screening for common personal-data patterns reduce risk. Screening is not a guarantee; administrators must avoid publishing sensitive content.</li>
+<li>Optional notifications send status content to customer-configured external webhook services. Their security, location and retention policies also apply.</li></ul>
+<h2>Data handling</h2><p>See the <a href="privacy.html">privacy policy</a> for data categories, deletion, reporting, external destinations and residency limitations. Technical error logs are kept in Forge and may inadvertently contain user data; do not submit secrets or sensitive text in support reports.</p>
+</body></html>
