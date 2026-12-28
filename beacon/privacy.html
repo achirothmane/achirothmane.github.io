@@ -1,40 +1,17 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy – Beacon – Status Pages for Jira Service Management</title>
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
-<nav><a href="../index.html">Home</a><a href="guide.html">User guide</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
-<h1>Beacon – Status Pages for Jira Service Management: Privacy policy</h1>
-<p>Last updated: 20 December 2026</p>
-<p>This policy explains what the Beacon app ("the app") stores and sends when it is installed on an Atlassian Jira Cloud site. The app is provided by the developer named on its Atlassian Marketplace listing ("we").</p>
-<h2>What the app stores</h2>
-<ul>
-<li>Status page content that your team enters: component names and descriptions, incident and maintenance titles, updates, times and statuses.</li>
-<li>Status page settings: title, intro text, logo URL, colour, website and support links, access key, manager group names, notification channel names. If you enter a support email address, it is published on the page.</li>
-<li>Notification webhook URLs, kept in Atlassian Forge secret storage, and a one-way hash of your API key.</li>
-<li>Optionally, the key of a Jira work item linked to an incident (for example HELP-12). It is never shown on the public page or sent to webhooks.</li>
-</ul>
-<h2>Personal data</h2>
-<p>The app does not collect or store personal data about Atlassian users. To check whether you may manage the status page, it reads your Atlassian account ID and group names when you use it, and does not keep them. It stores no names, email addresses or account IDs.</p>
-<p>Text your team writes (incident titles, updates, component names and settings) is stored, published and sent to your notification channels exactly as written. If someone types personal data into that text, for example a customer's email address or phone number, it becomes public. The app checks incident titles and updates for common personal data (email addresses, phone numbers, bank and card numbers, public IP addresses and Atlassian account IDs) and refuses to publish them unless the author confirms. The same check applies to component names, descriptions and groups, and to the page title, intro and links. This check cannot catch everything, such as a person's name, so your team remains responsible for what it publishes. You can edit or delete any incident at any time, which removes it from the page.</p>
-<h2>Where it is stored</h2>
-<p>All data is stored in Atlassian's Forge platform (Forge SQL, Forge storage and secret storage), separately for each installation, and follows Atlassian's hosting, encryption and data residency. We operate no servers of our own and have no access to your data outside the app's functions.</p>
-<h2>What the app publishes or sends</h2>
-<ul>
-<li><strong>Public status page:</strong> the content listed above (except linked work item keys, settings secrets and webhook URLs) is published on your status page by design. If you set an access key, the page is only available with the full link.</li>
-<li><strong>Notifications:</strong> when you add a chat or automation webhook (Slack, Microsoft Teams, Google Chat, Zapier, Make or Discord), incident titles, statuses, affected components, updates and the status page link are sent to that webhook, outside Atlassian. The app sends no account IDs, names or work item keys. Those services' own privacy terms apply, and you choose which webhooks to add.</li>
-</ul>
-<h2>Retention and deletion</h2>
-<p>Deleting an incident or a component in the app removes it permanently, with all its updates and status history, and it disappears from the status page within seconds. Resolved incidents and completed maintenance are deleted permanently about 400 days after they close, and component status history older than about 400 days is removed, except each component's current status. Copies already sent to chat channels, feed readers or other systems are outside the app and must be removed there. When the app is uninstalled, Atlassian deletes the app's data according to its Forge data retention rules.</p>
-<h2>Logs</h2>
-<p>The app writes technical error logs to Atlassian's Forge logging. They do not include incident text, credentials, webhook URLs or account IDs. Atlassian keeps Forge logs for a limited time under its own policies.</p>
-<h2>Your rights</h2>
-<p>Because the app keeps no data about Atlassian users, requests about your Atlassian account go to Atlassian. For personal data written into status page text, ask the site's administrators, who control that content and can edit or delete it.</p>
-<h2>Contact</h2>
-<p>Questions or requests: use the support link on the Marketplace listing.</p>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy – Beacon</title><link rel="stylesheet" href="../style.css"></head><body>
+<nav><a href="../index.html">Home</a><a href="guide.html">User guide</a><a href="privacy.html">Privacy Policy</a><a href="security.html">Security Policy</a><a href="terms.html">Terms of Use</a></nav>
+<h1>Beacon – Status Pages for Jira Service Management: Privacy policy</h1><p>Last updated: 28 December 2026</p>
+<p>This policy describes how Beacon, provided by AI Native Engineering (the developer named on its Atlassian Marketplace listing), handles data on a Jira Cloud installation.</p>
+<h2>Data processed</h2><ul><li>Customer-authored component names, descriptions and groups; incident and maintenance titles, updates, dates and statuses.</li><li>Page and notification settings, including title, introduction, branding, links, manager groups, notification names, access keys and optional support contact details.</li><li>Optional Jira work-item keys linked to incidents, stored internally and not sent to public pages or webhooks.</li><li>Webhook URLs in Forge secret storage; one-way hashes of app-generated automation API keys; technical state, cached responses and hashed personal-data reporting receipts.</li></ul>
+<p>Beacon reads Atlassian account identifiers and group membership for authorization when needed. It does not maintain a separate user profile directory. Customer-authored fields may contain personal data, including account identifiers, names or contact details. Screening for common personal-data patterns and explicit publication confirmation reduce the risk but cannot detect all personal data. Avoid entering sensitive details into status content.</p>
+<h2>Purposes and roles</h2><p>Beacon processes customer content to provide status pages, incident and maintenance management, access control, feeds and optional notifications, on customer instructions. The developer handles contact details and correspondence submitted directly for support or security reporting. For privacy requests concerning customer content, contact your Jira administrator; for requests concerning direct correspondence, contact us below.</p>
+<h2>Storage, residency and external destinations</h2><p>Beacon uses Atlassian-hosted Forge SQL, KVS and secret storage, scoped by installation. We operate no separate application database or server. Persistent Forge-hosted storage supports Atlassian's data-residency capabilities; however, Beacon does not promise full regional pinning or that all processing stays in one region. The app's external egress permissions are declared as in-scope end-user data.</p>
+<p>In-scope persistent data includes incident, maintenance and component records, page and notification settings, authorization-related settings, secret credentials and privacy-reporting receipts. Operational logs are outside the persistent data-residency scope. Optional customer-configured external notifications can transmit in-scope content outside the selected region; destinations may retain it under their own policies. No separate developer-operated external storage is used.</p>
+<ul><li>The public status page, JSON and Atom feeds intentionally expose selected status content, subject to the configured access key where enabled. A support email entered in page settings may be publicly displayed.</li><li>Optional Slack, Microsoft Teams, Google Chat, Zapier, Make or Discord webhook notifications can contain incident titles, updates, component names and statuses, maintenance information, timestamps and the status-page link. No separate author identity or work-item key is included by design, but authored text may itself contain personal data. The customer selects and controls these destinations.</li></ul>
+<p>External destinations and direct support correspondence may result in processing outside the EEA. We do not currently offer a separate app-specific DPA or claim a documented app-specific international transfer mechanism. Customers requiring such arrangements should contact us before enabling external integrations or submitting personal data through support.</p>
+<h2>Personal-data reporting and deletion</h2><p>A scheduled Forge job scans supported incident, update, component, notification-name and settings fields for recognizable Atlassian account identifiers. It reports detected identifiers and associated timestamps to Atlassian's Personal Data Reporting API, maintains hashed reporting receipts, and removes detected references when Atlassian indicates that an account was closed or updated. This is a bounded, periodic process; it does not detect every identifier format, every field or all personal data, and hashes are not a claim of full anonymization.</p>
+<p>Administrators can edit or delete content in the app. Resolved incidents and completed maintenance, and older component status history, are subject to the app's approximately 400-day cleanup rule. Uninstallation is subject to Atlassian's Forge retention and deletion rules. Copies previously published or sent to third-party channels, feed readers and other systems must be managed separately by the relevant customer or service.</p>
+<h2>Technical logs</h2><p>Forge stores operational error logs. Beacon is designed not to deliberately log customer content or credentials, but unexpected error diagnostics may incidentally contain end-user data. Logs remain in Atlassian's logging service and are subject to its retention and access controls. Beacon does not integrate with an external log processor.</p>
+<h2>Contact and rights</h2><p>For access, correction, deletion or other privacy requests, contact your Jira administrator for customer-controlled content, or use the Marketplace support link. For security and privacy concerns contact <a href="mailto:othmaneachir6@gmail.com">othmaneachir6@gmail.com</a>. See our <a href="security.html">security policy</a>.</p>
+</body></html>
